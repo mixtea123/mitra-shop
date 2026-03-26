@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>米特拉＆全面控制核心 專區</title>
+  <style>
+    :root {
+      --bg-1: #081426;
+      --bg-2: #10294a;
+      --bg-3: #1b1238;
+      --panel: rgba(11, 25, 46, 0.72);
+      --panel-2: rgba(255, 255, 255, 0.05);
+      --line: rgba(255, 231, 170, 0.28);
+      --gold-1: #fff2bf;
+      --gold-2: #ffd76a;
+      --gold-3: #c9942d;
+      --purple: #b27cff;
+      --text: #f8f5ef;
+      --muted: rgba(248, 245, 239, 0.75);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(86, 146, 255, 0.22), transparent 30%),
+        radial-gradient(circle at 80% 20%, rgba(173, 109, 255, 0.12), transparent 20%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 48%, var(--bg-3) 100%);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .board {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(10, 24, 45, 0.9), rgba(13, 29, 53, 0.78));
+      border: 1px solid rgba(255, 227, 148, 0.18);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .board::before,
+    .board::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .board::before {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(255, 217, 96, 0.12), transparent 30%),
+        radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.06), transparent 15%),
+        radial-gradient(circle at 90% 14%, rgba(178, 124, 255, 0.1), transparent 18%);
+    }
+
+    .inner {
+      position: relative;
+      z-index: 1;
+      padding: 34px 28px 26px;
+    }
+
+    .hero {
+      text-align: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .title {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 44px);
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1.15;
+      background: linear-gradient(180deg, var(--gold-1), var(--gold-2) 55%, var(--gold-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 24px rgba(255, 215, 106, 0.18);
+    }
+
+    .subtitle,
+    .server {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    .server strong {
+      color: #fff3c7;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #f7eac1;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .section {
+      margin-top: 26px;
+      background: var(--panel-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+    }
+
+    .section-title {
+      display: inline-block;
+      margin: 0 0 18px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #111a2e;
+      background: linear-gradient(180deg, #ffe8a1, #ffc94f);
+      box-shadow: 0 8px 24px rgba(255, 201, 79, 0.2);
+    }
+
+    .section-title.purple {
+      background: linear-gradient(180deg, #e4d0ff, #b27cff);
+      color: #1a1430;
+      box-shadow: 0 8px 24px rgba(178, 124, 255, 0.22);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cards.core {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(16, 40, 74, 0.96), rgba(10, 22, 40, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 10px;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .card.purple-border {
+      border-color: rgba(178, 124, 255, 0.52);
+      box-shadow: 0 0 0 1px rgba(178, 124, 255, 0.12) inset;
+    }
+
+    .name {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .price {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffd86f;
+      letter-spacing: 0.5px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      margin-top: 26px;
+    }
+
+    .info-panel {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+    }
+
+    .info-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffe29a;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 15px;
+    }
+
+    .note {
+      margin-top: 12px;
+      color: rgba(255,255,255,0.62);
+      font-size: 13px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .contact {
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .contact h3 {
+      margin: 0 0 10px;
+      color: #ffe29a;
+      font-size: 17px;
+    }
+
+    .contact p {
+      margin: 6px 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .contact strong {
+      color: #fff;
+    }
+
+    .footer {
+      margin-top: 22px;
+      text-align: center;
+      color: rgba(255,255,255,0.46);
+      font-size: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .cards.core { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 14px 10px 28px; }
+      .inner { padding: 22px 14px 18px; }
+      .cards, .cards.core, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .title { letter-spacing: 1px; }
+      .subtitle, .server { font-size: 13px; }
+      .section { padding: 16px 12px; }
+      .section-title { font-size: 16px; width: 100%; text-align: center; }
+      .name { font-size: 14px; min-height: 34px; }
+      .price { font-size: 17px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="board">
+      <div class="inner">
+        <section class="hero">
+          <h1 class="title">✦ 米特拉＆全面控制核心 專區 ✦</h1>
+          <p class="subtitle">交易保證｜不二價販售｜誠信經營</p>
+          <p class="server"><strong>全伺服器（無挑戰服）</strong>　價目表公告</p>
+          <div class="chips">
+            <span class="chip">米特拉裝備 36% / 59%</span>
+            <span class="chip">全面控制核心 36%</span>
+            <span class="chip">59以上可另詢問報價</span>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">36% 物／魔 專區</h2>
+          <div class="cards">
+            <article class="card">
+              <div class="name">盜賊米特拉</div>
+              <div class="price">4700T</div>
+            </article>
+            <article class="card">
+              <div class="name">劍士米特拉</div>
+              <div class="price">4150T</div>
+            </article>
+            <article class="card">
+              <div class="name">弓手米特拉</div>
+              <div class="price">4600T</div>
+            </article>
+            <article class="card">
+              <div class="name">海盜米特拉</div>
+              <div class="price">4600T</div>
+            </article>
+            <article class="card">
+              <div class="name">法師米特拉</div>
+              <div class="price">4550T</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title purple">59% 物／魔 專區</h2>
+          <div class="cards">
+            <article class="card purple-border">
+              <div class="name">盜賊米特拉</div>
+              <div class="price">16000T</div>
+            </article>
+            <article class="card purple-border">
+              <div class="name">劍士米特拉</div>
+              <div class="price">16000T</div>
+            </article>
+            <article class="card purple-border">
+              <div class="name">弓手米特拉</div>
+              <div class="price">16000T</div>
+            </article>
+            <article class="card purple-border">
+              <div class="name">海盜米特拉</div>
+              <div class="price">16000T</div>
+            </article>
+            <article class="card purple-border">
+              <div class="name">法師米特拉</div>
+              <div class="price">17000T</div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <h2 class="section-title">全面控制核心 36% 專區</h2>
+          <div class="cards core">
+            <article class="card">
+              <div class="name">幸運核心</div>
+              <div class="price">3200T</div>
+            </article>
+            <article class="card">
+              <div class="name">敏捷核心</div>
+              <div class="price">3200T</div>
+            </article>
+            <article class="card">
+              <div class="name">智力核心</div>
+              <div class="price">4100T</div>
+            </article>
+            <article class="card">
+              <div class="name">力量核心</div>
+              <div class="price">4350T</div>
+            </article>
+          </div>
+          <div class="note">備註：所有核心均為現貨，購買前請先確認庫存，價格為單個核心價格。</div>
+        </section>
+
+        <section class="grid-2">
+          <div class="info-panel">
+            <h2 class="info-title">販售資訊</h2>
+            <ul class="list">
+              <li>米特拉裝備（物／魔 36% &amp; 59%）</li>
+              <li>59以上可另詢問報價</li>
+              <li>訂金 20%（含免費轉裝）</li>
+              <li>支援 LP／匯款／85（手續費自付）</li>
+            </ul>
+          </div>
+
+          <div class="info-panel">
+            <h2 class="info-title">交易提醒</h2>
+            <ul class="list">
+              <li>全伺服器可詢問（無挑戰服）</li>
+              <li>不二價販售，避免來回議價</li>
+              <li>深夜時段也可先私訊詢問</li>
+              <li>轉裝與交貨流程可事先確認</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="contact-grid">
+          <div class="contact">
+            <h3>付款方式</h3>
+            <p><strong>訂金 20%</strong>（含免費轉裝）</p>
+            <p>支援 LP／匯款／85</p>
+            <p>手續費自付</p>
+          </div>
+          <div class="contact">
+            <h3>營業時間</h3>
+            <p><strong>12:00 – 01:30</strong></p>
+            <p>每日服務</p>
+            <p>深夜亦可詢問</p>
+          </div>
+          <div class="contact">
+            <h3>聯繫方式</h3>
+            <p>FB／DC 私訊聯繫</p>
+            <p><strong>LINE ID</strong></p>
+            <p>@937zflnz</p>
+          </div>
+        </section>
+
+        <div class="footer">單頁版展示頁｜手機與電腦皆可瀏覽</div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
